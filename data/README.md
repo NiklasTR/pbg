@@ -18,3 +18,16 @@ The per-system metrics use the unclipped estimators of `pbg.eval.metrics.starred
 on one rollout of $10^4$ samples per checkpoint and test system (91 Many Peptides test
 systems, YFPHAGYT excluded). The timings come from the protocol of
 `scripts/benchmark_sampling_rate.py`.
+
+## Compare with the published Many Peptides scaling fit
+
+[Download the comparison CSV](https://github.com/NiklasTR/pbg/releases/download/many-peptides-scaling-v23/scaling_many_peptides_v23_comparison.csv)
+
+The CSV contains all 35,620 observations used in the v23 fit across 130 checkpoints.
+Compare `observed` and `predicted` within each `metric`. Both values use the units
+in the `unit` column.
+
+`atoms_per_parameter` is $D/(3N)$, where $D$ is the number of training loss tokens and
+$N$ is the number of non-embedding parameters. The conversion uses three tokens per atom.
+
+To refit the model, use the checkpoint and observation tables above.
